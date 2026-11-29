@@ -129,13 +129,13 @@ const currencies = [
 
 const legalTexts = {
   hakkimizda: ["Hakkımızda", "KolayCept, kullanıcıların günlük finansal hesaplamalarını ve belge dönüştürme ihtiyaçlarını tek bir platformda ücretsiz ve hızlı şekilde çözmek amacıyla kurulmuş bağımsız bir web araçları projesidir."],
-  gizlilik: ["Gizlilik Politikası (Privacy Policy)", "KolayCept olarak kullanıcı gizliliğine önem veriyoruz. Sitemizde yapılan PDF dönüştürme ve hesaplama işlemleri tamamen tarayıcınız üzerinde çalışır ve sunucularımızda kişisel veri depolanmaz. Sitemizde reklam göstermek amacıyla Google AdSense çerezleri kullanılmaktadır."],
-  iletisim: ["İletişim", "Görüş, öneri ve iş birliği talepleriniz için bize ulaşabilirsiniz: iletisim@kolaycept.com"]
+  gizlilik: ["Gizlilik Politikası (Privacy Policy)", "KolayCept olarak kullanıcı gizliliğine önem veriyoruz. Sitemizde yapılan PDF dönüştürme ve hesaplama işlemleri tamamen tarayıcınız üzerinde çalışır ve sunucularımızda kişisel veri depolanmaz."],
+  iletisim: ["İletişim", "Görüş ve önerileriniz için bize ulaşabilirsiniz: iletisim@kolaycept.com"]
 };
 
 function openModal(type) {
-  document.getElementById('modalTitle').innerText = legalTexts[type];
-  document.getElementById('modalBody').innerText = legalTexts[type];
+  document.getElementById('modalTitle').innerText = legalTexts[type][0];
+  document.getElementById('modalBody').innerText = legalTexts[type][1];
   document.getElementById('infoModal').style.display = 'flex';
 }
 
@@ -157,29 +157,41 @@ function initSelects() {
 }
 
 async function fetchRates() {
-  // 1. Kaynak: Open Exchange Rates
+  // 1. Kaynak: Frankfurter (Avrupa Merkez Bankası - Çok Hızlı)
   try {
-    const res = await fetch("https://er-api.com");
-    const data = await res.json();
-    if (data && data.rates) {
-      rates = data.rates;
+    const r1 = await fetch("https://frankfurter.app");
+    const d1 = await r1.json();
+    if (d1 && d1.rates) {
+      rates = d1.rates;
+      rates["USD"] = 1.0;
       convertCurrency(); renderPopular();
       return;
     }
   } catch (e) {}
 
-  // 2. Yedek Kaynak: Fawazahmed0 Currency API (Kesintisiz CDN)
+  // 2. Kaynak: Open Exchange Rates
   try {
-    const res2 = await fetch("https://jsdelivr.net");
-    const data2 = await res2.json();
-    if (data2 && data2.usd) {
-      for (const k in data2.usd) rates[k.toUpperCase()] = data2.usd[k];
+    const r2 = await fetch("https://er-api.com");
+    const d2 = await r2.json();
+    if (d2 && d2.rates) {
+      rates = d2.rates;
       convertCurrency(); renderPopular();
       return;
     }
   } catch (e) {}
 
-  document.getElementById('convResult').innerText = "Kur verisi alınamadı, sayfayı yenileyin.";
+  // 3. Kaynak: Fawazahmed0 CDN
+  try {
+    const r3 = await fetch("https://jsdelivr.net");
+    const d3 = await r3.json();
+    if (d3 && d3.usd) {
+      for (const k in d3.usd) rates[k.toUpperCase()] = d3.usd[k];
+      convertCurrency(); renderPopular();
+      return;
+    }
+  } catch (e) {}
+
+  document.getElementById('convResult').innerText = "Kurlar şu an alınamadı, lütfen sayfayı yenileyin.";
 }
 
 function convertCurrency() {
@@ -187,7 +199,9 @@ function convertCurrency() {
   const amt = parseFloat(document.getElementById('amount').value) || 0;
   const from = document.getElementById('fromCurr').value;
   const to = document.getElementById('toCurr').value;
-  const result = (amt / rates[from]) * rates[to];
+  const fromRate = rates[from] || 1;
+  const toRate = rates[to] || 1;
+  const result = (amt / fromRate) * toRate;
   document.getElementById('convResult').innerText = `${amt.toLocaleString('tr-TR')} ${from} = ${result.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 4})} ${to}`;
 }
 
@@ -200,6 +214,7 @@ function renderPopular() {
   const box = document.getElementById('popularRates');
   const pairs = [["USD", "TRY"], ["EUR", "TRY"], ["GBP", "TRY"], ["EUR", "USD"]];
   box.innerHTML = pairs.map(([a, b]) => {
+    if (!rates[a] || !rates[b]) return "";
     const val = (1 / rates[a]) * rates[b];
     return `<div class="rate-chip">1 ${a} = <b>${val.toFixed(2)} ${b}</b></div>`;
   }).join('');
@@ -214,7 +229,7 @@ function makeTextPDF() {
 }
 
 function makeImagePDF() {
-  const file = document.getElementById('imgInput').files;
+  const file = document.getElementById('imgInput').files[0];
   if (!file) return alert("Lütfen önce bir fotoğraf seçin!");
   const reader = new FileReader();
   reader.onload = function(e) {

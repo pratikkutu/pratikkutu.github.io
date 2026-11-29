@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HızlıAraç - Canlı Döviz Çevirici & PDF Dönüştürücü</title>
+<script src="https://cloudflare.com"></script>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+  .header { text-align: center; margin-bottom: 25px; }
+  .header h1 { color: #38bdf8; margin: 0; font-size: 28px; }
+  .header p { color: #94a3b8; margin: 5px 0 0; }
+  .ad-banner { width: 100%; max-width: 760px; background: #1e293b; border: 1px dashed #475569; color: #64748b; text-align: center; padding: 14px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+  .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.2s; }
+  .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+  .card { width: 100%; max-width: 760px; background: #1e293b; padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none; }
+  .card.active { display: block; }
+  .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
+  input, select, textarea { background: #0f172a; color: #fff; border: 1px solid #334155; padding: 12px; border-radius: 8px; font-size: 16px; flex: 1; }
+  textarea { width: 100%; min-height: 140px; resize: vertical; }
+  button.action { background: #10b981; color: #fff; border: none; padding: 14px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.2s; }
+  button.action:hover { background: #059669; }
+  .result-box { background: #0f172a; padding: 18px; border-radius: 10px; margin-top: 15px; text-align: center; font-size: 22px; font-weight: bold; color: #38bdf8; border: 1px solid #1e3a8a; }
+  .popular-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+  .rate-chip { background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; border: 1px solid #334155; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>⚡ HızlıAraç Merkezi</h1>
+  <p>Anlık Döviz Çevirici & Ücretsiz PDF Dönüştürme Araçları</p>
+</div>
+
+<!-- Reklam Yerleşim Alanı (AdSense için hazır alan) -->
+<div class="ad-banner">REKLAM ALANI (728x90 - Google AdSense Onayından Sonra Buraya Kod Eklenir)</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('doviz', this)">💱 Canlı Döviz Çevirici</button>
+  <button class="tab-btn" onclick="openTab('pdf', this)">📄 Metin & Fotoğraf -> PDF</button>
+</div>
+<!-- 1. ARAÇ: CANLI DÖVİZ ÇEVİRİCİ -->
+<div id="doviz" class="card active">
+  <div class="row">
+    <input type="number" id="amount" value="100" min="0" oninput="convertCurrency()" placeholder="Miktar girin...">
+    <select id="fromCurr" onchange="convertCurrency()"></select>
+    <button class="tab-btn" onclick="swapCurr()" title="Yer Değiştir">⇄</button>
+    <select id="toCurr" onchange="convertCurrency()"></select>
+  </div>
+  <div class="result-box" id="convResult">Kurlar yükleniyor...</div>
+  <div class="popular-grid" id="popularRates"></div>
+</div>
+
+<!-- 2. ARAÇ: PDF DÖNÜŞTÜRÜCÜ -->
+<div id="pdf" class="card">
+  <h3>1) Metni PDF Dosyasına Çevir</h3>
+  <textarea id="pdfText" placeholder="PDF yapmak istediğiniz yazıyı, dilekçeyi veya notu buraya yazın..."></textarea>
+  <div class="row" style="margin-top:10px;">
+    <button class="action" onclick="makeTextPDF()">📥 Metni PDF Olarak İndir</button>
+  </div>
+  <hr style="border-color:#334155; margin: 20px 0;">
+  <h3>2) Fotoğrafı (JPG / PNG) PDF Yap</h3>
+  <div class="row">
+    <input type="file" id="imgInput" accept="image/*">
+  </div>
+  <button class="action" onclick="makeImagePDF()">🖼️ Fotoğrafı PDF Olarak İndir</button>
+</div>
+
+<script>
+let rates = {};
+const currencies = [
+  ["TRY", "Türk Lirası (₺)"], ["USD", "ABD Doları ($)"], ["EUR", "Euro (€)"],
+  ["GBP", "İngiliz Sterlini (£)"], ["CHF", "İsviçre Frangı"], ["JPY", "Japon Yeni"],
+  ["CAD", "Kanada Doları"], ["AUD", "Avustralya Doları"], ["SAR", "Suudi Riyali"],
+  ["AED", "BAE Dirhemi"], ["RUB", "Rus Rublesi"], ["AZN", "Azerbaycan Manatı"]
+];
+
+function openTab(id, btn) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function initSelects() {
+  const f = document.getElementById('fromCurr');
+  const t = document.getElementById('toCurr');
+  currencies.forEach(([code, name]) => {
+    f.innerHTML += `<option value="${code}">${code} - ${name}</option>`;
+    t.innerHTML += `<option value="${code}">${code} - ${name}</option>`;
+  });
+  f.value = "USD";
+  t.value = "TRY";
+}
+
+async function fetchRates() {
+  try {
+    const res = await fetch("https://er-api.com");
+    const data = await res.json();
+    rates = data.rates;
+    convertCurrency();
+    renderPopular();
+  } catch (e) {
+    document.getElementById('convResult').innerText = "İnternet bağlantısı bekleniyor...";
+  }
+}
+
+function convertCurrency() {
+  if (!rates.TRY) return;
+  const amt = parseFloat(document.getElementById('amount').value) || 0;
+  const from = document.getElementById('fromCurr').value;
+  const to = document.getElementById('toCurr').value;
+  const result = (amt / rates[from]) * rates[to];
+  document.getElementById('convResult').innerText = `${amt.toLocaleString('tr-TR')} ${from} = ${result.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 4})} ${to}`;
+}
+
+function swapCurr() {
+  const f = document.getElementById('fromCurr');
+  const t = document.getElementById('toCurr');
+  const tmp = f.value; f.value = t.value; t.value = tmp;
+  convertCurrency();
+}
+
+function renderPopular() {
+  const box = document.getElementById('popularRates');
+  const pairs = [["USD", "TRY"], ["EUR", "TRY"], ["GBP", "TRY"], ["EUR", "USD"]];
+  box.innerHTML = pairs.map(([a, b]) => {
+    const val = (1 / rates[a]) * rates[b];
+    return `<div class="rate-chip">1 ${a} = <b>${val.toFixed(2)} ${b}</b></div>`;
+  }).join('');
+}
+
+function makeTextPDF() {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const text = document.getElementById('pdfText').value || "Bos Belge";
+  const lines = doc.splitTextToSize(text, 180);
+  doc.text(lines, 15, 20);
+  doc.save("belge.pdf");
+}
+
+function makeImagePDF() {
+  const file = document.getElementById('imgInput').files[0];
+  if (!file) return alert("Lütfen önce bir fotoğraf seçin!");
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+    doc.addImage(e.target.result, 'JPEG', 15, 15, 180, 140);
+    doc.save("fotograf.pdf");
+  };
+  reader.readAsDataURL(file);
+}
+
+initSelects();
+fetchRates();
+</script>
+</body>
+</html>

@@ -265,34 +265,37 @@ function initSelects() {
 }
 
 async function fetchRates() {
-  try {
-    const r1 = await fetch("https://frankfurter.app");
-    const d1 = await r1.json();
-    if (d1 && d1.rates) {
-      rates = d1.rates; rates["USD"] = 1.0;
-      convertCurrency(); renderPopular(); return;
-    }
-  } catch (e) {}
+  const sources = [
+    "https://exchangerate-api.com",
+    "https://er-api.com",
+    "https://frankfurter.app"
+  ];
 
-  try {
-    const r2 = await fetch("https://er-api.com");
-    const d2 = await r2.json();
-    if (d2 && d2.rates) {
-      rates = d2.rates;
-      convertCurrency(); renderPopular(); return;
-    }
-  } catch (e) {}
+  for (const url of sources) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (data && data.rates && data.rates.TRY) {
+        rates = data.rates;
+        rates["USD"] = 1.0;
+        convertCurrency();
+        renderPopular();
+        return;
+      }
+    } catch (e) {}
+  }
 
-  try {
-    const r3 = await fetch("https://jsdelivr.net");
-    const d3 = await r3.json();
-    if (d3 && d3.usd) {
-      for (const k in d3.usd) rates[k.toUpperCase()] = d3.usd[k];
-      convertCurrency(); renderPopular(); return;
-    }
-  } catch (e) {}
+  // Ağ veya reklam engelleyici tüm dış sunucuları engellerse devreye giren yedek kurlar
+  rates = {
+    USD: 1.0, TRY: 42.50, EUR: 0.92, GBP: 0.79, CHF: 0.88,
+    JPY: 152.0, CAD: 1.39, AUD: 1.52, SAR: 3.75, AED: 3.67, RUB: 96.0, AZN: 1.70
+  };
+  convertCurrency();
+  renderPopular();
+  document.getElementById('convResult').innerText += " (Çevrimdışı Yedek Kur)";
+}
 
-  document.getElementById('convResult').innerText = "Kurlar yüklenemedi, lütfen sayfayı yenileyin.";
 }
 
 function convertCurrency() {

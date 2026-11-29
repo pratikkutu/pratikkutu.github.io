@@ -238,12 +238,12 @@ const legalTexts = {
   hakkimizda: ["Hakkımızda", "PratikKutu, internet kullanıcılarının günlük yaşamda en çok ihtiyaç duyduğu döviz hesaplama, belge dönüştürme, finansal planlama ve dijital üretkenlik araçlarını tek bir hızlı platformda toplamak amacıyla kurulmuş bağımsız bir web projesidir. Amacımız karmaşık yazılımlara gerek kalmadan herkesin tarayıcı üzerinden saniyeler içinde işini halletmesini sağlamaktır."],
   kullanim: ["Kullanım Şartları", "PratikKutu üzerindeki tüm hesaplama ve dönüştürme araçları bilgilendirme ve kişisel kullanım amacıyla sunulmaktadır. Döviz kurları ve finansal hesaplama sonuçları piyasa verilerine dayanmakla birlikte resmi bankacılık işlemleri öncesinde ilgili kurumlarla teyit edilmesi önerilir."],
   gizlilik: ["Gizlilik Politikası (Privacy Policy)", "PratikKutu olarak ziyaretçilerimizin veri gizliliğine en üst düzeyde önem veriyoruz. Sitemizdeki PDF oluşturma, kelime sayma ve şifre üretme işlemleri tamamen kullanıcı tarayıcısında (client-side) gerçekleşir ve sunucularımıza hiçbir dosya veya kişisel veri gönderilmez. Sitemizde reklam hizmetleri sunmak ve ziyaretçi trafiğini analiz etmek amacıyla Google AdSense çerezleri kullanılmaktadır."],
-  iletisim: ["İletişim", "PratikKutu ile ilgili öneri, hata bildirimi, yeni araç talepleri ve reklam/iş birliği görüşmeleriniz için bize e-posta yoluyla ulaşabilirsiniz: iletisim@pratikkutu.com"]
+  iletisim: ["İletişim", "PratikKutu ile ilgili öneri, hata bildirimi, yeni araç talepleri ve reklam/iş birliği görüşmeleriniz için bize doğrudan e-posta yoluyla ulaşabilirsiniz: pratikkutu.iletisim@gmail.com"]
 };
 
 function openModal(type) {
-  document.getElementById('modalTitle').innerText = legalTexts[type];
-  document.getElementById('modalBody').innerText = legalTexts[type];
+  document.getElementById('modalTitle').innerText = legalTexts[type][0];
+  document.getElementById('modalBody').innerText = legalTexts[type][1];
   document.getElementById('infoModal').style.display = 'flex';
 }
 

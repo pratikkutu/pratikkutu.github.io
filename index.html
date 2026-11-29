@@ -3,71 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HızlıAraç - Canlı Döviz Çevirici & PDF Dönüştürücü</title>
+<meta name="description" content="PratikKutu - Ücretsiz canlı döviz çevirici, metin ve fotoğraf PDF dönüştürücü, KDV hesaplama ve QR kod oluşturucu araçları.">
+<meta name="keywords" content="döviz çevirici, dolar tl, euro tl, pdf dönüştürücü, kdv hesaplama, qr kod oluşturucu">
+<title>PratikKutu - Ücretsiz Canlı Döviz Çevirici, PDF & Hesaplama Araçları</title>
+<!-- Google AdSense Onay Kodu Geldiğinde Hemen Bu Satırın Altına Yapıştıracaksın -->
 <script src="https://cloudflare.com"></script>
 <style>
-  * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-  body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-  .header { text-align: center; margin-bottom: 25px; }
-  .header h1 { color: #38bdf8; margin: 0; font-size: 28px; }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; line-height: 1.6; }
+  .header { text-align: center; margin-bottom: 20px; }
+  .header h1 { color: #38bdf8; margin: 0; font-size: 30px; }
   .header p { color: #94a3b8; margin: 5px 0 0; }
-  .ad-banner { width: 100%; max-width: 760px; background: #1e293b; border: 1px dashed #475569; color: #64748b; text-align: center; padding: 14px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; }
-  .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
-  .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 12px 24px; border-radius: 10px; cursor: pointer; font-size: 16px; font-weight: 600; transition: 0.2s; }
+  .ad-banner { width: 100%; max-width: 820px; background: #1e293b; border: 1px dashed #475569; color: #64748b; text-align: center; padding: 14px; border-radius: 10px; margin: 15px 0; font-size: 13px; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+  .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 11px 18px; border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 600; transition: 0.2s; }
   .tab-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
-  .card { width: 100%; max-width: 760px; background: #1e293b; padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none; }
+  .card { width: 100%; max-width: 820px; background: #1e293b; padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: none; }
   .card.active { display: block; }
   .row { display: flex; gap: 12px; margin-bottom: 15px; flex-wrap: wrap; }
   input, select, textarea { background: #0f172a; color: #fff; border: 1px solid #334155; padding: 12px; border-radius: 8px; font-size: 16px; flex: 1; }
-  textarea { width: 100%; min-height: 140px; resize: vertical; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; }
   button.action { background: #10b981; color: #fff; border: none; padding: 14px 20px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.2s; }
   button.action:hover { background: #059669; }
-  .result-box { background: #0f172a; padding: 18px; border-radius: 10px; margin-top: 15px; text-align: center; font-size: 22px; font-weight: bold; color: #38bdf8; border: 1px solid #1e3a8a; }
+  .result-box { background: #0f172a; padding: 18px; border-radius: 10px; margin-top: 15px; text-align: center; font-size: 20px; font-weight: bold; color: #38bdf8; border: 1px solid #1e3a8a; }
   .popular-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
   .rate-chip { background: #0f172a; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; border: 1px solid #334155; }
+  .seo-section { width: 100%; max-width: 820px; background: #1e293b; padding: 25px; border-radius: 16px; margin-top: 25px; color: #cbd5e1; }
+  .seo-section h2, .seo-section h3 { color: #38bdf8; margin-top: 0; }
+  .footer { width: 100%; max-width: 820px; text-align: center; margin-top: 30px; padding: 20px 0; border-top: 1px solid #334155; color: #94a3b8; font-size: 14px; }
+  .footer a { color: #38bdf8; text-decoration: none; margin: 0 12px; cursor: pointer; }
+  .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); justify-content: center; align-items: center; padding: 20px; z-index: 99; }
+  .modal-content { background: #1e293b; padding: 25px; border-radius: 14px; max-width: 600px; width: 100%; max-height: 80vh; overflow-y: auto; border: 1px solid #475569; }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>⚡ HızlıAraç Merkezi</h1>
-  <p>Anlık Döviz Çevirici & Ücretsiz PDF Dönüştürme Araçları</p>
+  <h1>⚡ PratikKutu</h1>
+  <p>Ücretsiz Online Döviz Çevirici, PDF Dönüştürme ve Günlük Hesaplama Araçları</p>
 </div>
 
-<!-- Reklam Yerleşim Alanı (AdSense için hazır alan) -->
-<div class="ad-banner">REKLAM ALANI (728x90 - Google AdSense Onayından Sonra Buraya Kod Eklenir)</div>
+<div class="ad-banner">REKLAM ALANI (728x90)</div>
 
 <div class="tabs">
-  <button class="tab-btn active" onclick="openTab('doviz', this)">💱 Canlı Döviz Çevirici</button>
-  <button class="tab-btn" onclick="openTab('pdf', this)">📄 Metin & Fotoğraf -> PDF</button>
+  <button class="tab-btn active" onclick="openTab('doviz', this)">💱 Döviz Çevirici</button>
+  <button class="tab-btn" onclick="openTab('pdf', this)">📄 PDF Dönüştürücü</button>
+  <button class="tab-btn" onclick="openTab('kdv', this)">🧮 KDV Hesaplama</button>
+  <button class="tab-btn" onclick="openTab('qr', this)">📱 QR Kod Üretici</button>
 </div>
-<!-- 1. ARAÇ: CANLI DÖVİZ ÇEVİRİCİ -->
+<!-- 1. DÖVİZ ÇEVİRİCİ -->
 <div id="doviz" class="card active">
   <div class="row">
-    <input type="number" id="amount" value="100" min="0" oninput="convertCurrency()" placeholder="Miktar girin...">
+    <input type="number" id="amount" value="100" min="0" oninput="convertCurrency()">
     <select id="fromCurr" onchange="convertCurrency()"></select>
-    <button class="tab-btn" onclick="swapCurr()" title="Yer Değiştir">⇄</button>
+    <button class="tab-btn" onclick="swapCurr()">⇄</button>
     <select id="toCurr" onchange="convertCurrency()"></select>
   </div>
-  <div class="result-box" id="convResult">Kurlar yükleniyor...</div>
+  <div class="result-box" id="convResult">Güncel kurlar yükleniyor...</div>
   <div class="popular-grid" id="popularRates"></div>
 </div>
 
-<!-- 2. ARAÇ: PDF DÖNÜŞTÜRÜCÜ -->
+<!-- 2. PDF DÖNÜŞTÜRÜCÜ -->
 <div id="pdf" class="card">
-  <h3>1) Metni PDF Dosyasına Çevir</h3>
-  <textarea id="pdfText" placeholder="PDF yapmak istediğiniz yazıyı, dilekçeyi veya notu buraya yazın..."></textarea>
-  <div class="row" style="margin-top:10px;">
-    <button class="action" onclick="makeTextPDF()">📥 Metni PDF Olarak İndir</button>
-  </div>
+  <h3>Metni PDF Dosyasına Dönüştür</h3>
+  <textarea id="pdfText" placeholder="PDF yapmak istediğiniz metni veya notu buraya yazın..."></textarea>
+  <button class="action" style="margin-top:10px;" onclick="makeTextPDF()">📥 Metni PDF Olarak İndir</button>
   <hr style="border-color:#334155; margin: 20px 0;">
-  <h3>2) Fotoğrafı (JPG / PNG) PDF Yap</h3>
-  <div class="row">
-    <input type="file" id="imgInput" accept="image/*">
-  </div>
+  <h3>Fotoğrafı (JPG / PNG) PDF Yap</h3>
+  <div class="row"><input type="file" id="imgInput" accept="image/*"></div>
   <button class="action" onclick="makeImagePDF()">🖼️ Fotoğrafı PDF Olarak İndir</button>
 </div>
 
+<!-- 3. KDV HESAPLAYICI -->
+<div id="kdv" class="card">
+  <h3>Hızlı KDV Dahil / Hariç Hesaplama</h3>
+  <div class="row">
+    <input type="number" id="kdvAmount" value="1000" oninput="calcKDV()" placeholder="Tutar (TL)">
+    <select id="kdvRate" onchange="calcKDV()">
+      <option value="20">%20 KDV (Genel)</option>
+      <option value="10">%10 KDV (Gıda / Tekstil)</option>
+      <option value="1">%1 KDV (Temel Gıda)</option>
+    </select>
+  </div>
+  <div class="result-box" id="kdvResult">KDV Tutarı: 200,00 TL | Toplam: 1.200,00 TL</div>
+</div>
+
+<!-- 4. QR KOD OLUŞTURUCU -->
+<div id="qr" class="card">
+  <h3>Ücretsiz QR Kod Oluşturucu</h3>
+  <div class="row">
+    <input type="text" id="qrText" value="https://pratikkutu.com" placeholder="Web sitesi linki veya metin girin...">
+    <button class="action" style="width:auto;" onclick="makeQR()">QR Oluştur</button>
+  </div>
+  <div style="text-align:center; margin-top:15px;">
+    <img id="qrImg" src="https://qrserver.com" style="border-radius:10px; border:4px solid #fff;">
+  </div>
+</div>
+
+<div class="ad-banner">REKLAM ALANI (Alt Bant)</div>
+
+<!-- ADSENSE İÇİN ZENGİN BİLGİLENDİRİCİ REHBER İÇERİĞİ -->
+<div class="seo-section">
+  <h2>PratikKutu Online Araçlar Nasıl Kullanılır?</h2>
+  <p>PratikKutu, günlük dijital işlemlerinizi herhangi bir program indirmeden doğrudan tarayıcınız üzerinden hızlı ve güvenli bir şekilde yapmanız için tasarlanmıştır. Tüm dosya dönüştürme işlemleri cihazınızda gerçekleşir; belgeleriniz sunucularımıza kaydedilmez.</p>
+  <h3>Sık Sorulan Sorular (SSS)</h3>
+  <p><b>Döviz kurları ne sıklıkla güncellenir?</b><br>Döviz çevirici aracımız uluslararası finansal veri sağlayıcılarından anlık kur verilerini çekerek ABD Doları (USD), Euro (EUR), İngiliz Sterlini (GBP) ve Türk Lirası (TRY) başta olmak üzere tüm para birimlerini saniyeler içinde hesaplar.</p>
+  <p><b>PDF dönüştürme işlemi güvenli mi?</b><br>Evet. Metin veya fotoğraflarınızı PDF formatına dönüştürürken dosyalarınız internet ortamına yüklenmez; tarayıcı tabanlı teknoloji ile doğrudan bilgisayarınıza veya telefonunuza indirilir.</p>
+</div>
+
+<!-- YASAL SAYFALAR MENÜSÜ (FOOTER) -->
+<div class="footer">
+  <a onclick="openModal('hakkimizda')">Hakkımızda</a> |
+  <a onclick="openModal('gizlilik')">Gizlilik Politikası</a> |
+  <a onclick="openModal('iletisim')">İletişim</a>
+  <p style="margin-top:10px;">© 2026 PratikKutu - Tüm Hakları Saklıdır.</p>
+</div>
+
+<!-- YASAL BİLGİLENDİRME PENCERELERİ -->
+<div id="infoModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content">
+    <h3 id="modalTitle" style="color:#38bdf8; margin-top:0;"></h3>
+    <p id="modalBody" style="color:#cbd5e1; font-size:15px;"></p>
+    <button class="action" onclick="document.getElementById('infoModal').style.display='none'">Kapat</button>
+  </div>
+</div>
 <script>
 let rates = {};
 const currencies = [
@@ -76,6 +135,18 @@ const currencies = [
   ["CAD", "Kanada Doları"], ["AUD", "Avustralya Doları"], ["SAR", "Suudi Riyali"],
   ["AED", "BAE Dirhemi"], ["RUB", "Rus Rublesi"], ["AZN", "Azerbaycan Manatı"]
 ];
+
+const legalTexts = {
+  hakkimizda: ["Hakkımızda", "PratikKutu, kullanıcıların günlük finansal hesaplamalarını ve belge dönüştürme ihtiyaçlarını tek bir platformda, ücretsiz ve reklamsız bir kullanıcı deneyimiyle çözmek amacıyla kurulmuş bağımsız bir web araçları projesidir."],
+  gizlilik: ["Gizlilik Politikası (Privacy Policy)", "PratikKutu olarak kullanıcı gizliliğine önem veriyoruz. Sitemizde yapılan PDF dönüştürme ve hesaplama işlemleri tamamen tarayıcınız üzerinde çalışır ve sunucularımızda kişisel veri depolanmaz. Sitemizde kullanıcı deneyimini iyileştirmek ve reklam göstermek amacıyla Google AdSense çerezleri (cookies) kullanılmaktadır. Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştirebilirsiniz."],
+  iletisim: ["İletişim", "Görüş, öneri ve iş birliği talepleriniz için bize e-posta adresimiz üzerinden ulaşabilirsiniz: iletisim@pratikkutu.com"]
+};
+
+function openModal(type) {
+  document.getElementById('modalTitle').innerText = legalTexts[type];
+  document.getElementById('modalBody').innerText = legalTexts[type][1];
+  document.getElementById('infoModal').style.display = 'flex';
+}
 
 function openTab(id, btn) {
   document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
@@ -91,8 +162,7 @@ function initSelects() {
     f.innerHTML += `<option value="${code}">${code} - ${name}</option>`;
     t.innerHTML += `<option value="${code}">${code} - ${name}</option>`;
   });
-  f.value = "USD";
-  t.value = "TRY";
+  f.value = "USD"; t.value = "TRY";
 }
 
 async function fetchRates() {
@@ -100,10 +170,9 @@ async function fetchRates() {
     const res = await fetch("https://er-api.com");
     const data = await res.json();
     rates = data.rates;
-    convertCurrency();
-    renderPopular();
+    convertCurrency(); renderPopular();
   } catch (e) {
-    document.getElementById('convResult').innerText = "İnternet bağlantısı bekleniyor...";
+    document.getElementById('convResult').innerText = "Bağlantı kontrol ediliyor...";
   }
 }
 
@@ -117,10 +186,8 @@ function convertCurrency() {
 }
 
 function swapCurr() {
-  const f = document.getElementById('fromCurr');
-  const t = document.getElementById('toCurr');
-  const tmp = f.value; f.value = t.value; t.value = tmp;
-  convertCurrency();
+  const f = document.getElementById('fromCurr'); const t = document.getElementById('toCurr');
+  const tmp = f.value; f.value = t.value; t.value = tmp; convertCurrency();
 }
 
 function renderPopular() {
@@ -136,22 +203,34 @@ function makeTextPDF() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
   const text = document.getElementById('pdfText').value || "Bos Belge";
-  const lines = doc.splitTextToSize(text, 180);
-  doc.text(lines, 15, 20);
-  doc.save("belge.pdf");
+  doc.text(doc.splitTextToSize(text, 180), 15, 20);
+  doc.save("pratikkutu-belge.pdf");
 }
 
 function makeImagePDF() {
-  const file = document.getElementById('imgInput').files[0];
+  const file = document.getElementById('imgInput').files;
   if (!file) return alert("Lütfen önce bir fotoğraf seçin!");
   const reader = new FileReader();
   reader.onload = function(e) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
     doc.addImage(e.target.result, 'JPEG', 15, 15, 180, 140);
-    doc.save("fotograf.pdf");
+    doc.save("pratikkutu-gorsel.pdf");
   };
   reader.readAsDataURL(file);
+}
+
+function calcKDV() {
+  const amt = parseFloat(document.getElementById('kdvAmount').value) || 0;
+  const rate = parseFloat(document.getElementById('kdvRate').value) || 20;
+  const kdv = amt * (rate / 100);
+  const total = amt + kdv;
+  document.getElementById('kdvResult').innerText = `KDV Tutarı: ${kdv.toLocaleString('tr-TR', {minimumFractionDigits:2})} TL | Toplam: ${total.toLocaleString('tr-TR', {minimumFractionDigits:2})} TL`;
+}
+
+function makeQR() {
+  const txt = encodeURIComponent(document.getElementById('qrText').value || "https://pratikkutu.com");
+  document.getElementById('qrImg').src = `https://qrserver.com{txt}`;
 }
 
 initSelects();
